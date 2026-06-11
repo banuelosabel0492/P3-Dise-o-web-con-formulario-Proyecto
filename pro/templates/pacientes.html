@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>HCE - Pacientes</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 20px;">
+
+    <nav style="background-color: #333; border-radius: 8px;">
+        <ul style="list-style-type: none; margin: 0; padding: 0; overflow: hidden;">
+            <li style="float: left;"><a href="/" style="display: block; color: #ff9999; text-align: center; padding: 14px 20px; text-decoration: none; font-weight: bold;">← Inicio</a></li>
+            <li style="float: left;"><a href="/pacientes" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Pacientes</a></li>
+            <li style="float: left;"><a href="/doctores" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Doctores</a></li>
+            <li style="float: left;"><a href="/historiales" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Historiales Médicos</a></li>
+            <li style="float: left;"><a href="/staff" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Staff</a></li>
+        </ul>
+    </nav>
+
+    <div style="margin-top: 20px; padding: 20px; background-color: #f1f1f1; border-radius: 8px; border-left: 5px solid #b3ecff;">
+        <h2>{% if edicion %}Editar Expediente de Paciente{% else %}Registrar Nuevo Paciente{% endif %}</h2>
+
+        <form action="{% if edicion %}/pacientes/actualizar/{{ p['id_pacientes'] }}{% else %}/pacientes/guardar{% endif %}" method="POST">
+            
+            <div style="margin-bottom: 10px;">
+                <label>Nombre Completo:</label><br>
+                <input type="text" name="nombre_completo" value="{{ p['Nombre Completo'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>Fecha de Nacimiento:</label><br>
+                <input type="text" name="fecha_nacimiento" value="{{ p['Fecha de Nacimiento'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>Edad:</label><br>
+                <input type="number" name="edad" value="{{ p['Edad'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>Género:</label><br>
+                <input type="text" name="genero" value="{{ p['Género'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>Dirección:</label><br>
+                <input type="text" name="direccion" value="{{ p['Dirección'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>Teléfono:</label><br>
+                <input type="text" name="telefono" value="{{ p['Teléfono'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>Tipo de Sangre:</label><br>
+                <input type="text" name="tipo_sangre" value="{{ p['Tipo de Sangre'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>Aseguranza:</label><br>
+                <input type="text" name="aseguranza" value="{{ p['Aseguranza'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>Ocupación:</label><br>
+                <input type="text" name="ocupacion" value="{{ p['Ocupación'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>Contacto de Emergencia:</label><br>
+                <input type="text" name="c_emergencia" value="{{ p['Contacto de Emergencia'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            
+            <div>
+                <button type="submit" style="background-color: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
+                    {% if edicion %}Guardar Cambios{% else %}Guardar Paciente{% endif %}
+                </button>
+                <a href="/pacientes" style="margin-left: 10px; color: #333; text-decoration: none;">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

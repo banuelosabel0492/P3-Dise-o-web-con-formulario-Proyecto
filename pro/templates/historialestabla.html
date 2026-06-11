@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>HCE - Historiales Médicos</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 20px;">
+
+    <nav style="background-color: #333; border-radius: 8px;">
+        <ul style="list-style-type: none; margin: 0; padding: 0; overflow: hidden;">
+            <li style="float: left;"><a href="/" style="display: block; color: #ff9999; text-align: center; padding: 14px 20px; text-decoration: none; font-weight: bold;">← Inicio</a></li>
+            <li style="float: left;"><a href="/pacientes" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Pacientes</a></li>
+            <li style="float: left;"><a href="/doctores" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Doctores</a></li>
+            <li style="float: left;"><a href="/historiales" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Historiales Médicos</a></li>
+            <li style="float: left;"><a href="/staff" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Staff</a></li>
+        </ul>
+    </nav>
+
+    <div style="margin-top: 20px; padding: 20px; background-color: #f1f1f1; border-radius: 8px; border-left: 5px solid #b3ecff;">
+        <h2>HISTORIALES MÉDICOS Y DIAGNÓSTICOS</h2>
+        <p>Listado en tiempo real desde MongoDB Atlas.</p>
+        
+        <a href="/historiales/nueva" style="display: inline-block; background-color: #4CAF50; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; margin-bottom: 15px; font-weight: bold;">+ Registrar Nuevo Historial</a>
+
+        <table border="1" style="width: 100%; border-collapse: collapse; background-color: white;">
+            <tr style="background-color: #b3ecff;">
+                <th>ID</th>
+                <th>FECHA HORA</th>
+                <th>MÉDICO ASIGNADO</th>
+                <th>PRESIÓN ARTERIAL</th>
+                <th>FRECUENCIA CARDÍACA</th>
+                <th>SATURACIÓN OXÍGENO</th>
+                <th>PESO KG</th>
+                <th>TEMPERATURA C</th>
+                <th>MOTIVO CONSULTA</th>
+                <th>DIAGNÓSTICO</th>
+                <th>MEDICAMENTO</th>
+                <th>DOSIS / FREC.</th>
+                <th>ALERGIAS</th>
+                <th style="background-color: #ffcc99;">ACCIONES</th> </tr>
+            
+            {% for h in historiales %}
+            <tr>
+                <td>{{ h['id_historial'] }}</td>
+                <td>{{ h['Fecha y Hora'] }}</td>
+                <td>{{ h['Médico Asignado'] }}</td>
+                <td>{{ h['Presión Arterial'] }}</td>
+                <td>{{ h['Frecuencia Cardíaca'] }}</td>
+                <td>{{ h['Saturación de Oxígeno'] }}</td>
+                <td>{{ h['Peso (KG)'] }}</td>
+                <td>{{ h['Temperatura (°C)'] }}</td>
+                <td>{{ h['Motivo de Consulta'] }}</td>
+                <td>{{ h['Diagnóstico'] }}</td>
+                <td>{{ h['Medicamento'] }}</td>
+                <td>{{ h['Dosis'] }} / {{ h['Frecuencia'] }}</td>
+                <td>{{ h['Alergias'] }}</td>
+                <td>
+                    <a href="/historiales/editar/{{ h['id_historial'] }}" style="background-color: #ffcc00; color: black; padding: 5px 10px; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 12px; margin-right: 5px;">Editar</a>
+                    <a href="/historiales/eliminar/{{ h['id_historial'] }}" onclick="return confirm('¿Seguro que deseas eliminar este historial?')" style="background-color: #ff3333; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 12px;">Eliminar</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="14" style="text-align: center; padding: 15px;">No hay historiales médicos registrados en MongoDB Atlas.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

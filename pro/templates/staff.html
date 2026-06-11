@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>HCE - Staff</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 20px;">
+
+    <nav style="background-color: #333; border-radius: 8px;">
+        <ul style="list-style-type: none; margin: 0; padding: 0; overflow: hidden;">
+            <li style="float: left;"><a href="/" style="display: block; color: #ff9999; text-align: center; padding: 14px 20px; text-decoration: none; font-weight: bold;">← Inicio</a></li>
+            <li style="float: left;"><a href="/pacientes" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Pacientes</a></li>
+            <li style="float: left;"><a href="/doctores" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Doctores</a></li>
+            <li style="float: left;"><a href="/historiales" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Historiales Médicos</a></li>
+            <li style="float: left;"><a href="/staff" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Staff</a></li>
+        </ul>
+    </nav>
+
+    <div style="margin-top: 20px; padding: 20px; background-color: #f1f1f1; border-radius: 8px; border-left: 5px solid #b3ecff;">
+        <h2>{% if edicion %}Editar Miembro del Staff{% else %}STAFF Especializado{% endif %}</h2>
+        
+        <form action="{% if edicion %}/staff/actualizar/{{ s['id_staff'] }}{% else %}/staff/guardar{% endif %}" method="POST">
+            
+            <div style="margin-bottom: 10px;">
+                <label>Nombre Completo:</label><br>
+                <input type="text" name="nombre_completo" value="{{ s['Nombre Completo'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>Área o Departamento:</label><br>
+                <input type="text" name="area_departamento" value="{{ s['Área o Departamento'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>Puesto:</label><br>
+                <input type="text" name="puesto" value="{{ s['Puesto'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>Teléfono:</label><br>
+                <input type="text" name="telefono" value="{{ s['Teléfono'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>Dirección:</label><br>
+                <input type="text" name="direccion" value="{{ s['Dirección'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>CURP:</label><br>
+                <input type="text" name="curp" value="{{ s['CURP'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>RFC:</label><br>
+                <input type="text" name="rfc" value="{{ s['RFC'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>Fecha de Ingreso:</label><br>
+                <input type="text" name="fecha_ingreso" value="{{ s['Fecha de Ingreso'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>Horario Laboral:</label><br>
+                <input type="text" name="horario_laboral" value="{{ s['Horario Laboral'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+            </div>
+            
+            <div>
+                <button type="submit" style="background-color: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
+                    {% if edicion %}Guardar Cambios{% else %}Guardar Staff{% endif %}
+                </button>
+                <a href="/staff" style="margin-left: 10px; color: #333; text-decoration: none;">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

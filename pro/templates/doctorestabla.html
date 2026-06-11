@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>HCE - Tabla de Doctores</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 20px;">
+
+    <nav style="background-color: #333; border-radius: 8px;">
+        <ul style="list-style-type: none; margin: 0; padding: 0; overflow: hidden;">
+            <li style="float: left;"><a href="/" style="display: block; color: #ff9999; text-align: center; padding: 14px 20px; text-decoration: none; font-weight: bold;">← Inicio</a></li>
+            <li style="float: left;"><a href="/pacientes" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Pacientes</a></li>
+            <li style="float: left;"><a href="/doctores" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Doctores</a></li>
+            <li style="float: left;"><a href="/historiales" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Historiales Médicos</a></li>
+            <li style="float: left;"><a href="/staff" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Staff</a></li>
+        </ul>
+    </nav>
+
+    <div style="margin-top: 20px; padding: 20px; background-color: #f1f1f1; border-radius: 8px; border-left: 5px solid #b3ecff;">
+        <h2>CUERPO MÉDICO Y ESPECIALISTAS</h2>
+        <p>Listado en tiempo real desde MongoDB Atlas.</p>
+        
+        <a href="/doctores/nueva" style="display: inline-block; background-color: #4CAF50; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; margin-bottom: 15px; font-weight: bold;">+ Registrar Nuevo Doctor</a>
+
+        <table border="1" style="width: 100%; border-collapse: collapse; background-color: white;">
+            <tr style="background-color: #b3ecff;">
+                <th>ID DOCTOR</th>
+                <th>NOMBRE COMPLETO</th>
+                <th>RFC</th>
+                <th>CÉDULA PROFESIONAL</th>
+                <th>ESPECIALIDAD</th>
+                <th>INSTITUCIÓN EGRESO</th>
+                <th>TURNO</th>
+                <th>HORARIO LABORAL</th>
+                <th>CONSULTORIO</th>
+                <th>TELÉFONO CONTACTO</th>
+                <th style="background-color: #ffcc99;">ACCIONES</th>
+            </tr>
+            
+            {% for d in doctores %}
+            <tr>
+                <td>{{ d['id_doctores'] }}</td>
+                <td>{{ d['Nombre Completo'] }}</td>
+                <td>{{ d['RFC'] }}</td>
+                <td>{{ d['Cédula Profesional'] }}</td>
+                <td>{{ d['Especialidad'] }}</td>
+                <td>{{ d['Institución de Egreso'] }}</td>
+                <td>{{ d['Turno'] }}</td>
+                <td>{{ d['Horario Laboral'] }}</td>
+                <td>{{ d['Consultorio'] }}</td>
+                <td>{{ d['Teléfono de Contacto'] }}</td>
+                <td>
+                    <a href="/doctores/editar/{{ d['id_doctores'] }}" style="background-color: #ffcc00; color: black; padding: 5px 10px; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 12px; margin-right: 5px;">Editar</a>
+                    <a href="/doctores/eliminar/{{ d['id_doctores'] }}" onclick="return confirm('¿Seguro que deseas eliminar este doctor?')" style="background-color: #ff3333; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 12px;">Eliminar</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="11" style="text-align: center; padding: 15px;">No hay médicos especialistas registrados.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>HCE - Doctores</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 20px;">
+
+    <nav style="background-color: #333; border-radius: 8px;">
+        <ul style="list-style-type: none; margin: 0; padding: 0; overflow: hidden;">
+            <li style="float: left;"><a href="/" style="display: block; color: #ff9999; text-align: center; padding: 14px 20px; text-decoration: none; font-weight: bold;">← Inicio</a></li>
+            <li style="float: left;"><a href="/pacientes" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Pacientes</a></li>
+            <li style="float: left;"><a href="/doctores" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Doctores</a></li>
+            <li style="float: left;"><a href="/historiales" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Historiales Médicos</a></li>
+            <li style="float: left;"><a href="/staff" style="display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none;">Staff</a></li>
+        </ul>
+    </nav>
+
+    <div style="margin-top: 20px; padding: 20px; background-color: #f1f1f1; border-radius: 8px; border-left: 5px solid #b3ecff;">
+        <h2>{% if edicion %}Editar Especialista Médico{% else %}Cuerpo Médico y Especialistas{% endif %}</h2>
+        
+        <main>
+            <form action="{% if edicion %}/doctores/actualizar/{{ d['id_doctores'] }}{% else %}/doctores/guardar{% endif %}" method="POST">
+                
+                <div style="margin-bottom: 10px;">
+                    <label>Nombre Completo:</label><br>
+                    <input type="text" name="nombre_completo" value="{{ d['Nombre Completo'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label>RFC:</label><br>
+                    <input type="text" name="rfc" value="{{ d['RFC'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label>Cédula Profesional:</label><br>
+                    <input type="text" name="cedula_profesional" value="{{ d['Cédula Profesional'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label>Especialidad:</label><br>
+                    <input type="text" name="especialidad" value="{{ d['Especialidad'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label>Institución de Egreso:</label><br>
+                    <input type="text" name="institucion_egreso" value="{{ d['Institución de Egreso'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label>Turno:</label><br>
+                    <input type="text" name="turno" value="{{ d['Turno'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label>Horario Laboral:</label><br>
+                    <input type="text" name="horario_laboral" value="{{ d['Horario Laboral'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label>Consultorio:</label><br>
+                    <input type="text" name="consultorio" value="{{ d['Consultorio'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label>Teléfono de Contacto:</label><br>
+                    <input type="text" name="telefono_contacto" value="{{ d['Teléfono de Contacto'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label>Correo Institucional:</label><br>
+                    <input type="email" name="correo_institucional" value="{{ d['Correo Institucional'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label>Estado:</label><br>
+                    <input type="text" name="estado" value="{{ d['Estado'] if edicion else '' }}" style="width: 100%; padding: 6px;" required>
+                </div>
+                
+                <div>
+                    <button type="submit" style="background-color: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
+                        {% if edicion %}Guardar Cambios{% else %}Guardar Doctor{% endif %}
+                    </button>
+                    <a href="/doctores" style="margin-left: 10px; color: #333; text-decoration: none;">Cancelar</a>
+                </div>
+            </form>
+        </main>
+    </div>
+</body>
+</html>
